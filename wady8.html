@@ -1,0 +1,56 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<style>
+/* Style for the capital text */
+#result {
+    color: darkblue;      /* Change text color */
+    font-weight: bold;    /* Make text bold */
+    font-size: 28px;      /* Increase font size */
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Countries And Capitals</h1>
+
+<form action="/action_page.php">
+ <label for="countries">Choose a country:</label>
+ <select name="countries" id="countries" onchange="showCapital()">
+	<option value="">--Select--</option>
+	<option value="India">India</option>
+	<option value="France">France</option>
+	<option value="Germany">Germany</option>
+	<option value="Italy">Italy</option>
+	<option value="Japan">Japan</option>
+ </select>
+ <br><br>
+ <p id="result"></p>
+</form>
+
+<script>
+function showCapital() {
+    var country = document.getElementById("countries").value;
+    var capital = "";
+
+    if (country == "India") {
+        capital = "New Delhi";
+    } else if (country == "France") {
+        capital = "Paris";
+    } else if (country == "Germany") {
+        capital = "Berlin";
+    } else if (country == "Italy") {
+        capital = "Rome";
+    } else if (country == "Japan") {
+        capital = "Tokyo";
+    }
+
+    document.getElementById("result").innerHTML = capital;
+}
+</script>
+
+</body>
+</html>
+
